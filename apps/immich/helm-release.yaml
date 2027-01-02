@@ -64,6 +64,13 @@ spec:
           enabled: false
 
     machine-learning:
+      controllers:
+        main:
+          # Cache volume is ReadWriteOnce: stop the old pod before starting the new one
+          strategy: RollingUpdate
+          rollingUpdate:
+            surge: 0
+            unavailable: 1
       persistence:
         cache:
           type: persistentVolumeClaim
