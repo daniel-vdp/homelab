@@ -3,8 +3,6 @@ kind: CronJob
 metadata:
   name: vaultwarden-backup
   namespace: app
-  annotations:
-    kustomize.toolkit.fluxcd.io/ssa: IfNotPresent
 spec:
   schedule: "0 * * * *"  # Every hour
   concurrencyPolicy: Forbid
@@ -15,6 +13,13 @@ spec:
       activeDeadlineSeconds: 3600
       template:
         spec:
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchLabels:
+                    app: vaultwarden
+                topologyKey: kubernetes.io/hostname
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
@@ -80,7 +85,7 @@ spec:
                   name: b2-credentials
                   key: b2-bucket
             - name: BACKUP_PATH
-              value: "vaultwarden"
+              value: "vaultwarden-new"
             - name: RESTIC_PASSWORD
               valueFrom:
                 secretKeyRef:
