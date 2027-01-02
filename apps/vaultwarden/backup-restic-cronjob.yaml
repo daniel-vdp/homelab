@@ -5,6 +5,7 @@ metadata:
   namespace: app
 spec:
   schedule: "0 * * * *"  # Every hour
+  suspend: true
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 2
