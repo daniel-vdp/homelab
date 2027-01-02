@@ -4,8 +4,8 @@ metadata:
   name: immich-backup
   namespace: app
 spec:
-  schedule: "0 3 * * *"  # Daily at 3 AM
-  suspend: true
+  schedule: "0 3 * * *"  # Daily at 3 AM Adelaide time
+  timeZone: "Australia/Adelaide"
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
   concurrencyPolicy: Forbid
@@ -131,7 +131,7 @@ spec:
                   name: b2-credentials
                   key: b2-bucket
             - name: BACKUP_PATH
-              value: "immich-new"
+              value: "immich"
             - name: RESTIC_PASSWORD
               valueFrom:
                 secretKeyRef:
